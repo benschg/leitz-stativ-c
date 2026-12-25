@@ -1,0 +1,46 @@
+.dial { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.head {
+  flex: none;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+@container (max-width: 346px) {
+  .dial { gap: 8px; }
+  .head { width: 66px; height: 66px; }
+}
+
+.edge { fill: var(--dial-edge); }
+.tooth { stroke: var(--dial-tooth); stroke-width: 2.1; }
+.face { fill: var(--dial-face); stroke: var(--dial-line); stroke-width: 1; }
+.ring { fill: none; stroke: var(--dial-line); stroke-width: 0.8; opacity: 0.75; }
+.screw { fill: var(--dial-screw); stroke: var(--dial-line); stroke-width: 1; }
+.slot { stroke: var(--dial-line); stroke-width: 3; }
+.mark { fill: var(--pencil); }
+
+.side { min-width: 0; display: grid; gap: 1px; font-size: 14px; line-height: 1.3; }
+.name { font-weight: 500; }
+.reading { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+.steps { display: flex; margin-top: 5px; }
+
+.hold {
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: none;
+  font-size: 11px;
+  touch-action: none;
+  user-select: none;
+}
+
+.hold + .hold { margin-left: -1px; }
+.hold:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.hold:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.hold:hover { background: var(--wash); }
+.hold:active { background: var(--ink); color: var(--on-ink); }

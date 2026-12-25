@@ -1,0 +1,35 @@
+{
+  "name": "leitz-stand-c",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive 3D model, explainer and simulator for an Ernst Leitz Wetzlar Stativ C microscope, No. 181824 (1919)",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "dev:local": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/work-sans": "^5.3.1",
+    "@fontsource/old-standard-tt": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

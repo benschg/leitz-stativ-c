@@ -1,0 +1,53 @@
+.layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 1px var(--halo)) drop-shadow(0 0 1px var(--halo)); }
+.lines g { transition: opacity 0.3s; }
+.lines polyline { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.55; }
+.lines circle { fill: var(--stage-solid); stroke: var(--ink); stroke-width: 1.4; }
+.lines g[data-now="true"] polyline { opacity: 1; stroke-width: 1.4; }
+.lines g[data-now="true"] circle { fill: var(--ink); }
+.lines g[data-off="true"] { opacity: 0.3; }
+
+.layer button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 26px;
+  padding: 0 7px 0 3px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  color: var(--ink);
+  font: 500 14px/26px var(--ui);
+  text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 5px var(--halo);
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: opacity 0.3s, background 0.15s;
+}
+
+.layer button b {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+  text-shadow: none;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On hatching a name needs some paper behind it. */
+:global([data-look="engraving"]) .layer button { background: color-mix(in srgb, var(--page) 86%, transparent); }
+.layer button:hover { background: var(--wash); }
+.layer button[data-off="true"] { opacity: 0.42; }
+.layer button[data-off="true"]:hover { opacity: 1; }
+.layer button[data-now="true"] b { background: var(--ink); color: var(--stage-solid); }
+:global([data-era="1919"]) .layer button { border-radius: 0; font-size: 15.5px; font-weight: 400; letter-spacing: 0.02em; }
+
+@media (max-width: 860px) {
+  .layer button { font-size: 13.5px !important; }
+  .layer button[data-off="true"] { opacity: 0; pointer-events: none; }
+}

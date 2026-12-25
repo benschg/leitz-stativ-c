@@ -1,0 +1,110 @@
+.scene {
+  --stage-solid: var(--ground);
+  /* The picture's own background, to keep names readable over dark metal. */
+  --halo: var(--ground);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.scene[data-look="autochrome"] { --halo: #dfd4b0; }
+
+/* For the light path the room goes dark, and what is written on the picture turns light. */
+.scene[data-night="true"] {
+  --ink: #f3ecdb;
+  --ink-2: #cfc8b6;
+  --edge: rgba(243, 236, 219, 0.45);
+  --wash: rgba(243, 236, 219, 0.14);
+  --page: rgba(22, 27, 27, 0.72);
+  --on-ink: #161b1b;
+  --pencil: #ffb27a;
+  --stage-solid: #1d2322;
+  --halo: #3b4039;
+  color: var(--ink);
+}
+.scene[data-night="true"][data-look="autochrome"] { --halo: #4a4434; }
+
+.scene > :global(div:first-child) {
+  position: absolute !important;
+  inset: 0;
+}
+
+/* The picture comes up softly once it can be drawn without a stutter. */
+.scene canvas { opacity: 0; transition: opacity 0.5s; }
+.scene[data-ready="true"] canvas { opacity: 1; }
+.scene[data-ready="false"] > :not(:global(div:first-child)):not(.wait) { visibility: hidden; }
+
+.wait { position: absolute; inset: 46% 0 auto; text-align: center; color: var(--ink-2); animation: appear 0.4s 0.5s both; }
+@keyframes appear { from { opacity: 0; } }
+
+.none { position: absolute; inset: 38% 12% auto; font-size: 17px; text-align: center; text-wrap: balance; }
+
+.tools {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.zoom { display: grid; gap: 6px; }
+
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+  transition: background 0.12s, color 0.12s;
+}
+
+@media (hover: hover) { .tools button:hover { background: var(--ink); color: var(--on-ink); } }
+.tools button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: max-content;
+  max-width: calc(100% - 130px);
+  padding: 7px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+:global([data-era="1919"]) .hint { border-radius: 0; }
+
+.photo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+:global([data-era="1919"]) .photo { filter: grayscale(1) sepia(0.36) contrast(1.08) brightness(1.04); }
+:global([data-era="1919"]) .photo[data-plate="colour"] { filter: sepia(0.22) saturate(0.95); }
+
+/* Two fingers zoom there, and the names need the room. */
+@media (max-width: 860px) {
+  .zoom { display: none !important; }
+  .tools { right: 10px; bottom: 10px; }
+  .hint { bottom: 8px; padding: 4px 12px; font-size: 13.5px; }
+}

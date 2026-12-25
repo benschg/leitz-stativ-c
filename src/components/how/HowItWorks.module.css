@@ -1,0 +1,129 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 460px; }
+
+.stage {
+  position: sticky;
+  top: var(--nav);
+  height: calc(100dvh - var(--nav));
+  background: var(--stage);
+  border-right: 1px solid var(--line);
+}
+
+:global([data-era="1919"]) .stage { border-color: var(--ink); }
+
+.text { padding: 0 36px; }
+
+.text section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 84dvh;
+  padding: 40px 0;
+}
+
+.text section:first-child { min-height: 78dvh; }
+.text section:last-child { min-height: 92dvh; }
+
+.text h1 { font-size: 44px; }
+.text h2 { font-size: 30px; }
+.text p { margin-top: 12px; font-size: 18px; line-height: 1.5; }
+
+.path { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: n; font-size: 18px; line-height: 1.45; }
+.path li { counter-increment: n; position: relative; padding: 7px 0 7px 34px; }
+.path li::before { content: counter(n); position: absolute; left: 0; font: 400 24px/1.1 var(--book); color: var(--pencil); }
+.path b { font-weight: 600; }
+
+.photo { display: block; width: 100%; max-width: 400px; margin-top: 16px; }
+
+.text p.go { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 18px; font-size: 16px; }
+
+.go a {
+  padding: 7px 14px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.go a:first-child { background: var(--ink); color: var(--on-ink); }
+.go a:not(:first-child):hover { background: var(--wash); }
+
+/* ---- one chapter on or back ---- */
+.steps {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -36px;
+  padding: 12px 36px;
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+
+:global([data-era="1919"]) .steps { border-color: var(--ink); }
+.steps ol { display: flex; flex: 1; justify-content: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.steps li { flex: 0 1 26px; }
+
+/* A small dot in a target large enough for a finger. */
+.steps ol button { display: grid; place-items: center; width: 100%; height: 44px; padding: 0; border: 0; background: none; }
+.steps ol button::before { content: ""; width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 50%; transition: background 0.15s, transform 0.15s; }
+.steps ol button[aria-current]::before { background: var(--ink); transform: scale(1.25); }
+
+.steps > :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: none;
+  font-size: 15.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.steps > button:disabled { opacity: 0.35; cursor: default; }
+.steps > .next { min-width: 104px; padding: 0 10px 0 16px; border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+@media (hover: hover) {
+  .steps ol button:hover::before { background: var(--ink-2); }
+  .steps > button:not(:disabled, .next):hover { background: var(--wash); }
+  .steps > .next:hover { background: var(--ink-2); }
+}
+
+/* On a low window each chapter still fits between menu and buttons. */
+@media (min-width: 1021px) and (max-height: 740px), (min-width: 600px) and (max-height: 520px) {
+  .text h2 { font-size: 25px; }
+  .text p { margin-top: 8px; font-size: 16.5px; line-height: 1.4; }
+  .text p.go { margin-top: 12px; }
+  .path { margin-top: 8px; font-size: 16.5px; }
+  .path li { padding-block: 5px; }
+  .photo { width: auto; max-height: 30dvh; margin-top: 12px; }
+  .steps { padding-block: 8px; }
+}
+
+@media (max-width: 1020px) {
+  .page { display: block; }
+  .stage { height: 44dvh; z-index: 2; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .text { max-width: 620px; margin: 0 auto; padding: 0 20px; }
+  .text section { justify-content: flex-start; min-height: 58dvh; padding: 26px 0 34px; scroll-margin-top: calc(var(--nav) + 44dvh); }
+  .text section:first-child, .text section:last-child { min-height: 58dvh; }
+  .steps { margin: 0 -20px; padding: 8px 14px; }
+  .text h1 { font-size: 36px; }
+  .text h2 { font-size: 26px; }
+}
+
+/* A phone held sideways: picture and text side by side, as on a wide screen. */
+@media (min-width: 600px) and (max-width: 1080px) and (max-height: 520px) {
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 46%); }
+  .stage { height: calc(100dvh - var(--nav)); border-right: 1px solid var(--ink); border-bottom: 0; }
+  .text { max-width: none; margin: 0; padding: 0 18px; }
+  .text section, .text section:first-child { justify-content: center; min-height: 84dvh; padding: 24px 0; }
+  .text section:last-child { justify-content: center; min-height: 92dvh; padding: 24px 0; }
+  .text h1 { font-size: 30px; }
+  .text h2 { font-size: 23px; }
+  .steps { margin: 0 -18px; padding: 6px 12px; }
+}

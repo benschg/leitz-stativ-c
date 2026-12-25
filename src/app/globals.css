@@ -1,0 +1,100 @@
+@import "@fontsource-variable/work-sans";
+@import "@fontsource/old-standard-tt/400.css";
+@import "@fontsource/old-standard-tt/400-italic.css";
+@import "@fontsource/old-standard-tt/700.css";
+
+:root {
+  /* Today: the grey-green linoleum desk the microscope stands on in the owner's photos. */
+  --bench: #aeb4a3;
+  --ground: #c9cdc0;
+  --page: #e4e6dd;
+  --ink: #12181a;
+  --ink-2: #454d49;
+  --line: rgba(18, 24, 26, 0.2);
+  --edge: rgba(18, 24, 26, 0.36);
+  --wash: rgba(18, 24, 26, 0.08);
+  --on-ink: #f1f2ec;
+  /* The red pencil of the notes on the card. */
+  --pencil: #b3301d;
+  --pencil-wash: rgba(179, 48, 29, 0.1);
+  --card: #cfae7f;
+  --book: "Old Standard TT", "Times New Roman", serif;
+  --ui: "Work Sans Variable", system-ui, sans-serif;
+  --display: var(--ui);
+  --stage: radial-gradient(120% 90% at 50% 38%, #d5d8cd 0%, var(--ground) 48%, #b3b9a8 100%);
+  --knob: radial-gradient(circle, #7a5b1f 0 1.6px, #e2c27c 2.4px 4.4px, #b98f3f 5.2px 7.4px, #dcb968 8.4px);
+  --knob-edge: #6b501c;
+  --radius: 3px;
+  --nav: 52px;
+}
+
+/* 1919: paper, ink and type as in "The Microscope and some hints on how to use it", Leitz 1910. */
+[data-era="1919"] {
+  --bench: #e6e1bd;
+  --ground: #f1edcb;
+  --page: #f5f1d5;
+  --ink: #15120a;
+  --ink-2: #554f38;
+  --line: rgba(21, 18, 10, 0.34);
+  --edge: rgba(21, 18, 10, 0.75);
+  --wash: rgba(21, 18, 10, 0.07);
+  --on-ink: #f5f1d5;
+  --pencil: #a62a16;
+  --pencil-wash: rgba(166, 42, 22, 0.1);
+  --ui: var(--book);
+  --stage: radial-gradient(110% 85% at 50% 42%, #f8f5dd 0%, var(--ground) 55%, #ddd7ad 100%);
+  --knob: radial-gradient(circle, var(--ink) 0 1.6px, #f5f1d5 2.4px 4.2px, var(--ink) 5px 5.8px, #f5f1d5 6.6px 8px, var(--ink) 9px);
+  --knob-edge: var(--ink);
+  --radius: 0;
+  /* Old Standard has a small x-height; match the size it reads at. */
+  font-size-adjust: 0.47;
+}
+
+* { box-sizing: border-box; }
+
+/* As tall as its content: the menu only sticks as long as the body reaches. */
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.018em; line-height: 1.12; text-wrap: balance; }
+[data-era="1919"] :is(h1, h2, h3) { font-weight: 700; letter-spacing: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--pencil); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media (max-width: 1080px) {
+  :root { --nav: 80px; }
+}
+
+@media (max-width: 1080px) and (max-height: 520px) {
+  :root { --nav: 44px; }
+}
+
+/* Milled heads: turned brass today, line engraving in 1919. */
+:root {
+  --dial-edge: #a98238;
+  --dial-tooth: #5e4516;
+  --dial-face: #d9b768;
+  --dial-screw: #c39a48;
+  --dial-line: #5e4516;
+}
+
+[data-era="1919"] {
+  --dial-edge: #f5f1d5;
+  --dial-tooth: var(--ink);
+  --dial-face: #f8f5dd;
+  --dial-screw: #f5f1d5;
+  --dial-line: var(--ink);
+}

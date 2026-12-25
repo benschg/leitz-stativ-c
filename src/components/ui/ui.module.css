@@ -1,0 +1,96 @@
+.slider {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.slider[data-disabled="true"] { opacity: 0.45; }
+
+.sliderHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.reading {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 11px 15px / calc(100% - 22px) 1.5px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc((100% - 1px) / 4)) 11px 16px / calc(100% - 22px) 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--edge) 0 1px, transparent 1px calc((100% - 1px) / 20)) 11px 16px / calc(100% - 22px) 5px no-repeat;
+}
+
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--knob-edge);
+  background: var(--knob);
+  box-shadow: 0 1px 2px rgba(18, 24, 26, 0.4);
+}
+
+.slider input::-moz-range-thumb {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid var(--knob-edge);
+  background: var(--knob);
+}
+
+.slider input:focus-visible { outline: 2px solid var(--pencil); outline-offset: 1px; border-radius: var(--radius); }
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.toggle,
+.choice button {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s;
+}
+
+.toggle { border-radius: var(--radius); }
+
+.toggle:hover,
+.choice button:hover { background: var(--wash); }
+
+.toggle[aria-pressed="true"],
+.choice button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.toggle:disabled,
+.choice button:disabled { opacity: 0.4; cursor: default; }
+
+.choice { display: flex; }
+
+.choice button { flex: 1 1 auto; padding: 0 11px; }
+.choice button + button { margin-left: -1px; }
+.choice button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.choice button:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.choice button:focus-visible { position: relative; z-index: 1; }

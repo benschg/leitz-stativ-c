@@ -1,0 +1,96 @@
+.page { max-width: 1080px; margin: 0 auto; padding: 52px 28px 110px; font-size: 17px; }
+
+.head { margin-bottom: 12px; }
+.head h1, .maker h1 { font-size: clamp(36px, 5vw, 54px); }
+.head p { max-width: 60ch; margin-top: 12px; font-size: 19px; }
+
+/* Heading in the margin, matter beside it. */
+.part2 {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 12px 40px;
+  padding: 30px 0 34px;
+  border-top: 1px solid var(--line);
+}
+
+:global([data-era="1919"]) .part2 { border-color: var(--ink); }
+.part2 h2 { font-size: 24px; }
+
+.checks, .plain, .refs, .life { margin: 0; padding: 0; list-style: none; }
+
+.checks li { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; }
+.checks li:first-child { padding-top: 0; }
+.checks label { display: flex; gap: 12px; cursor: pointer; }
+.checks input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.checks input:checked { background: var(--pencil); border-color: var(--pencil); box-shadow: inset 0 0 0 3px var(--page); }
+.checks input:checked + span { color: var(--ink-2); }
+
+.part { flex: none; align-self: baseline; font-size: 15px; color: var(--ink-2); }
+.part:hover { color: var(--pencil); }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+.steps li { counter-increment: n; position: relative; display: flex; justify-content: space-between; gap: 20px; padding: 7px 0 7px 36px; }
+.steps li:first-child { padding-top: 0; }
+.steps li::before { content: counter(n); position: absolute; left: 0; font: 400 24px/1.05 var(--book); color: var(--pencil); }
+
+.pairs { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 20px; margin: 0; }
+.pair { display: contents; }
+.pairs dt { font-weight: 600; }
+.pairs dd { margin: 0; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px 20px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table thead th { padding-top: 0; font-size: 14.5px; font-weight: 400; color: var(--ink-2); }
+.table tbody th { font-weight: 600; }
+.table tr:last-child :is(th, td) { border-bottom: 0; }
+
+.plain li { padding: 5px 0; }
+.plain li:first-child { padding-top: 0; }
+
+.refs li { display: flex; justify-content: space-between; gap: 28px; padding: 7px 0; }
+.refs li:first-child { padding-top: 0; }
+.refs span { flex: 0 0 38%; color: var(--ink-2); }
+
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photos figcaption { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+:global([data-era="1919"]) .photos img { filter: grayscale(1) sepia(0.36) contrast(1.06) brightness(1.03); }
+
+/* ---- the maker ---- */
+.maker { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 52px; align-items: center; margin-bottom: 44px; }
+.maker p { max-width: 46ch; margin-top: 14px; font-size: 19px; line-height: 1.5; }
+.maker p.dates { margin-top: 4px; font: 400 26px/1.2 var(--book); color: var(--ink-2); }
+.maker p.red { color: var(--pencil); }
+
+.portrait img { display: block; width: 100%; height: auto; }
+.portrait figcaption { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+.portrait a { text-decoration-color: var(--line); }
+
+/* A print of the time: tipped onto the page with a white border. */
+:global([data-era="1919"]) .portrait img { padding: 12px; border: 1px solid var(--ink); background: #fbf9ea; }
+
+.life li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 6px 0; }
+.life li:first-child { padding-top: 0; }
+.life b { font: 400 22px/1.2 var(--book); font-variant-numeric: lining-nums tabular-nums; }
+.life li[data-yours="true"] { color: var(--pencil); }
+.life li[data-yours="true"] span { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .page { padding: 32px 18px 80px; }
+  .part2 { grid-template-columns: 1fr; }
+  .maker { grid-template-columns: 1fr; gap: 24px; }
+  .pairs { grid-template-columns: 1fr; gap: 2px; }
+  .pairs dd { margin-bottom: 10px; }
+  .checks li, .steps li, .refs li { flex-direction: column; gap: 2px; }
+  .checks .part { margin-left: 32px; }
+  .photos { grid-template-columns: 1fr 1fr; }
+}

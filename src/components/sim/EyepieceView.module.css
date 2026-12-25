@@ -1,0 +1,72 @@
+.frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* The top of the eyepiece: a black cap in a brass ring, lit from the window. */
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.frame::before {
+  --w: clamp(9px, 3cqw, 20px);
+  inset: calc(-1 * var(--w));
+  background:
+    radial-gradient(closest-side, transparent calc(100% - 2.5px), rgba(40, 24, 4, 0.55) calc(100% - 1px)),
+    conic-gradient(from 300deg, #6d4c16, #f6dfa3 7%, #c89a45 15%, #7a5619 31%, #4d350d 46%, #8d6722 58%, #d9b260 68%, #8a6420 78%, #5a3f12 90%, #6d4c16);
+  box-shadow: 0 2px 4px rgba(20, 14, 4, 0.5), 0 14px 30px rgba(20, 14, 4, 0.32);
+}
+
+.frame::after {
+  --w: clamp(6px, 2.1cqw, 14px);
+  inset: calc(-1 * var(--w));
+  background: conic-gradient(from 300deg, #0d0e0f, #565c5f 6%, #1c1f20 15%, #0b0c0c 34%, #050505 48%, #17191a 60%, #34393b 69%, #121314 78%, #0a0b0b 92%, #0d0e0f);
+  box-shadow: 0 0 0 1px rgba(30, 18, 2, 0.8);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #000;
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas:active { cursor: grabbing; }
+:global([data-mode="play"]) .canvas { cursor: crosshair; }
+:global([data-mode="play"]) .frame::before, :global([data-mode="play"]) .frame::after { display: none; }
+.canvas:focus-visible { outline: 3px solid var(--pencil); outline-offset: -4px; }
+
+.micrometer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.micrometer path {
+  stroke: rgba(8, 10, 12, 0.92);
+  stroke-width: 1.5;
+}
+
+.micrometer text {
+  font: 500 19px var(--ui);
+  fill: rgba(8, 10, 12, 0.95);
+}
+
+.error {
+  position: absolute;
+  inset: 40% 12% auto;
+  color: #fff;
+  text-align: center;
+}

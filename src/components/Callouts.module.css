@@ -1,0 +1,94 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 1px var(--halo)) drop-shadow(0 0 1px var(--halo));
+}
+
+.lines g {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lines g[data-on="true"] {
+  opacity: 0.62;
+}
+
+.lines g[data-hot="true"] {
+  opacity: 1;
+}
+
+.lines polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+}
+
+.lines circle {
+  fill: var(--ink);
+}
+
+.lines g[data-hot="true"] polyline {
+  stroke: var(--pencil);
+  stroke-width: 1.4;
+}
+
+.lines g[data-hot="true"] circle {
+  fill: var(--pencil);
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 13.5px/22px var(--ui);
+  text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 5px var(--halo);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.2s, color 0.12s;
+}
+
+.label[data-on="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 860px) {
+  .label { font-size: 12.5px !important; letter-spacing: 0 !important; }
+  .label[data-calm="true"], .lines g[data-calm="true"] { opacity: 0 !important; pointer-events: none !important; }
+}
+
+.label[data-hot="true"] {
+  color: var(--pencil);
+}
+
+/* While one part is explained the others step back. */
+.label[data-on="true"][data-calm="true"] { opacity: 0.5; }
+@media (min-width: 861px) { .lines g[data-on="true"][data-calm="true"] { opacity: 0.28 !important; } }
+
+/* On hatching a name needs some paper behind it. */
+:global([data-look="engraving"]) .label { background: color-mix(in srgb, var(--page) 86%, transparent); }
+
+.label:focus-visible {
+  outline: 2px solid var(--pencil);
+  outline-offset: 2px;
+}
+
+/* Leitz set the names around Fig. 1 widely spaced. */
+:global([data-era="1919"]) .label { font-size: 14.5px; font-weight: 400; letter-spacing: 0.035em; }
+:global([data-era="1919"]) .lines g[data-on="true"] { opacity: 0.8; }
