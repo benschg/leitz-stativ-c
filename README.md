@@ -2,6 +2,8 @@
 
 A 3D model, an explainer and a simulator for one particular microscope: Ernst Leitz, Wetzlar, with a card dated 24 September 1919. English and German, in the look of 1919 or of today.
 
+**Live:** https://leitz-stativ-c.vercel.app
+
 ## Run
 
 ```sh
@@ -66,6 +68,7 @@ pond.creatures
 
 ## Good to know
 
+- **Every push to `main` goes live** on Vercel.
 - **Phone photos hold GPS coordinates.** Those in `public/photos/` have been stripped of them. Do the same with new ones. Zip files stay out of the repository.
 - Some browsers allow joysticks only on `localhost` or over https. The game says so when that is the case.
 - What the numbers rest on: [docs/RESEARCH.md](docs/RESEARCH.md).
